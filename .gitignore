@@ -1,0 +1,11 @@
+/*
+!/.gitignore
+!/umbriel/
+!/cava/
+!/btop/
+!/niri/
+
+!/umbriel/**
+!/cava/**
+!/btop/**
+!/niri/**
