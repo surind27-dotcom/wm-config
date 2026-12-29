@@ -24,7 +24,11 @@ files = ["noctalia.toml"]
 # https://docs.noctalia.dev/umbriel/configuration/#general
 #
 [general]
-autostart = ["noctalia","foot --server"]
+autostart = [
+"noctalia",
+"foot --server",
+"/home/danil/.config/umbriel/telegram-proxy.sh"
+]
 mod_key = "Super"
 xwayland = true
 xwayland_native_resolution = false
@@ -102,12 +106,12 @@ radius = 3
 # client_requests = true
 
 # Optional title bar with modifier-free dragging and floating frame resizing.
-# [appearance.title_bar]
-# mode = "on" # Follow client decoration preferences.
+[appearance.title_bar]
+ mode = "off" # Follow client decoration preferences.
 # Use "negotiated" to hide bars on Wayland windows that do not negotiate decorations.
 # Use "forced" to always show bars, or "off" to hide them. Window rules can override this.
-# height = 28
-# font = "sans 10"
+ height = 28
+ font = "sans 10"
 # title_align = "left" # "left", "center" (on the whole bar, clear of the buttons), or "right".
 # button_position = "right" # or "left"
 # buttons = ["minimize", "maximize", "close"] # From the title outward; leave one out to hide it.
@@ -230,20 +234,19 @@ options = "grp:caps_toggle"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "Mod+P" = "spawn noctalia msg panel-open session"
 "Print" = "spawn noctalia msg screenshot-region"
-"Shift+Print" = "spawn noctalia msg screensgot-fullscreen"
+"Shift+Print" = "spawn noctalia msg screenshot-fullscreen"
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
 # https://docs.noctalia.dev/noctalia/compositor-settings/umbriel
-"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
-"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
-"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
-"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
-"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
-"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
-"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
-"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+#"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+#"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+#"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+#"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+#"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+#"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+#"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+#"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 #media
-
 "Ctrl+Up" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
 "Ctrl+Down" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
 "Ctrl+Space" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
@@ -287,10 +290,10 @@ options = "grp:caps_toggle"
 "Mod+Ctrl+Period" = "window-consume-from-right"
 # Needs layout.mode = "dwindle".
 # "Mod+Alt+T" = "layout-toggle-split"
-#"Mod+Shift+F" = "spawn sh -c 'umbriel msg workspace-set-layout stacking && noctalia msg dock-show'"
-#"Mod+T" = "spawn sh -c 'umbriel msg workspace-set-layout scrolling && noctalia msg dock-hide'"
-#"Mod+T" = "spawn sh -c 'umbriel msg workspace-set-layout toggle scrolling stacking && noctalia msg dock-toggle'"
-"Mod+T" = "spawn sh -c 'umbriel msg workspace-set-layout toggle scrolling stacking && if umbriel workspaces --json | grep -q \"\\\"focused\\\":true.*\\\"layout\\\":\\\"stacking\\\"\"; then noctalia msg dock-show; else noctalia msg dock-hide; fi'"
+
+
+
+"Mod+T" = { action = "spawn sh -c 'umbriel msg workspace-set-layout toggle scrolling stacking && noctalia msg dock-toggle'", repeat = false }
 "Ctrl+T" = "spawn noctalia msg panel-toggle noctalia/umbriel-companion:panel"
 "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
 "Mod+Alt+Right" = "column-focus-tab-next"
@@ -350,6 +353,9 @@ extent_presets = [0.333, 0.5, 0.667]
 
 [layout.stacking]
 # drop_zones = false # Disable edge and corner drop zones when dragging in the stacking layout.
+[[window_rule]]
+match.layout = "stacking"
+title_bar = "on"
 
 [layout.scrolling]
 default_extent_fraction = 0.5
@@ -391,6 +397,9 @@ default_extent_fraction = 0.5
 # moves anything behind them.
 [[window_rule]]
 blur = true
+[[window_rule]]
+match.app_id = "^tg-proxy$"
+default_scratchpad = "default"
 
 # Ignore client blur requests for one application and its popups.
 # [[window_rule]]
@@ -530,9 +539,9 @@ blur_optimized = false
 # Overview: https://docs.noctalia.dev/umbriel/workspaces-overview/
 # Animation: https://docs.noctalia.dev/umbriel/animation/
 #
-# [overview]
-# titles = true # Window title along the bottom of each card.
-# close_buttons = true # Close button on each card.
+ [overview]
+ titles = true # Window title along the bottom of each card.
+ close_buttons = true # Close button on each card.
 #
 # Optional window overview preferences. all_outputs = true gathers windows on
 # the invoking screen; false keeps each monitor's windows on their own screen.
