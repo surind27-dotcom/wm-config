@@ -1,0 +1,50 @@
+{
+  "players": ["spotify"],
+  "use_active_player": true,
+  "fps": 15,
+  "width": 26,
+  "height": 30,
+  "keybinds": {
+    "esc;q": "quit()",
+    "h": "prev()",
+    "l": "next()",
+    " ": "play_pause()"
+  },
+  "layout": [
+    { "type": "cover-art", "width": 24, "height": 18, "resize": "fit" },
+    {
+      "type": "container",
+      "direction": "vertical",
+      "children": [
+        { "type": "label", "text": "$title", "align": "center", "fg": { "Rgb": [235, 188, 186] } },
+        { "type": "label", "text": "$artists", "align": "center" },
+        { "type": "empty", "size": 1 },
+        {
+          "type": "container",
+          "height": 1,
+          "flex": "space-around",
+          "children": [
+            { "type": "button", "text": "󰒮", "action": "prev()", "fg": { "Rgb": [235, 188, 186] } },
+            { "type": "button", "text": "$status-icon", "action": "play_pause()", "fg": { "Rgb": [235, 188, 186] } },
+            { "type": "button", "text": "󰒭", "action": "next()", "fg": { "Rgb": [235, 188, 186] } }
+          ]
+        },
+        { "type": "empty", "size": 1 },
+        {
+          "type": "progress",
+          "progress": { "char": "󰝤", "fg": { "Rgb": [235, 188, 186] } },
+          "empty": { "char": "󰁱" }
+        },
+        {
+          "type": "container",
+          "height": 1,
+          "flex": "space-between",
+          "children": [
+            { "type": "label", "text": "$position", "align": "left" },
+            { "type": "label", "text": "$length", "align": "right" }
+          ]
+        }
+      ]
+    }
+  ]
+}
