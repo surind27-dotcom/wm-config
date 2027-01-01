@@ -1,13 +1,13 @@
 /*
+/umbriel/telegram-proxy.sh
 !/.gitignore
 !/umbriel/
 !/cava/
 !/btop/
 !/niri/
 !/fum/
-/umbriel/*
 
-!/umbriel/config.toml
+!/umbriel/**
 !/cava/**
 !/btop/**
 !/niri/**
