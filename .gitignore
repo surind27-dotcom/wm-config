@@ -6,7 +6,7 @@
 !/niri/
 !/fum/
 
-!/umbriel/**
+!/umbriel/config.toml
 !/cava/**
 !/btop/**
 !/niri/**
